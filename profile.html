@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile — GridWatch GH</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav>
+    <span class="brand">⚡ GridWatch GH</span>
+    <a href="index.html">Feed</a>
+    <a href="tips.html">Tips</a>
+    <a href="profile.html" class="active">Profile</a>
+    <a href="admin.html" id="adminLink" style="display:none">Admin</a>
+    <span class="spacer"></span>
+    <span class="user" id="navUser"></span>
+    <a href="login.html" id="loginLink" style="display:none">Login</a>
+    <a href="register.html" id="registerLink" style="display:none">Register</a>
+    <a href="#" id="logoutLink" style="display:none">Logout</a>
+  </nav>
+
+  <main>
+    <h1>My Profile</h1>
+    <div id="errorBox"></div>
+    <div id="successBox"></div>
+
+    <!-- View mode -->
+    <div class="card" id="viewCard">
+      <div class="report">
+        <div class="meta">
+          <span class="area" id="viewName">—</span>
+          <span class="badge" id="viewRole">—</span>
+        </div>
+        <div class="muted">📧 <span id="viewEmail">—</span></div>
+        <div class="muted">📍 <span id="viewLocation">—</span></div>
+        <div class="muted">🔋 Backup setup: <span id="viewBackup">—</span></div>
+        <div class="muted">🗓 Joined: <span id="viewJoined">—</span></div>
+        <div class="muted">✏️ Last updated: <span id="viewUpdated">—</span></div>
+      </div>
+      <div style="margin-top:14px">
+        <button id="editBtn">Edit Profile</button>
+      </div>
+    </div>
+
+    <!-- Edit mode -->
+    <div class="card" id="editCard" style="display:none">
+      <h2>Edit Profile</h2>
+      <form id="editForm">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" name="full_name" required />
+        </div>
+        <div class="form-group">
+          <label>City</label>
+          <input type="text" name="city" placeholder="e.g. Accra" />
+        </div>
+        <div class="form-group">
+          <label>Suburb / Neighborhood</label>
+          <input type="text" name="suburb" placeholder="e.g. East Legon" />
+        </div>
+        <div class="form-group">
+          <label>Backup setup</label>
+          <select name="backup_setup">
+            <option value="none">None</option>
+            <option value="inverter">Inverter</option>
+            <option value="solar">Solar</option>
+            <option value="power_bank">Power Bank</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button type="submit">Save Changes</button>
+          <button type="button" class="btn-outline" id="cancelBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

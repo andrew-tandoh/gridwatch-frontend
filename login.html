@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — GridWatch GH</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav>
+    <span class="brand">⚡ GridWatch GH</span>
+    <a href="index.html">Feed</a>
+    <a href="tips.html">Tips</a>
+    <a href="profile.html">Profile</a>
+    <span class="spacer"></span>
+    <a href="login.html" class="active">Login</a>
+    <a href="register.html">Register</a>
+  </nav>
+
+  <main>
+    <div class="card auth-card">
+      <h1>Login</h1>
+      <div id="errorBox"></div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" name="email" required autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" name="password" required autocomplete="current-password" />
+        </div>
+        <button type="submit" style="width:100%">Login</button>
+      </form>
+      <p class="muted" style="margin-top:14px;text-align:center">
+        No account? <a href="register.html">Register</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

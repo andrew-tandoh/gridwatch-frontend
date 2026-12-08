@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — GridWatch GH</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .metric-card {
+      background: white;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+    .metric-card .value {
+      font-size: 28px;
+      font-weight: 700;
+      color: #2b6cb0;
+      line-height: 1.2;
+    }
+    .metric-card .label {
+      font-size: 11px;
+      color: #718096;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 4px;
+    }
+    .admin-section { margin-bottom: 36px; }
+    .admin-section h2 {
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+    .tip-row-actions { display: flex; gap: 6px; }
+    .tip-row-actions button { padding: 6px 12px; font-size: 12px; }
+    textarea { resize: vertical; }
+  </style>
+</head>
+<body>
+  <nav>
+    <span class="brand">⚡ GridWatch GH</span>
+    <a href="index.html">Feed</a>
+    <a href="tips.html">Tips</a>
+    <a href="profile.html">Profile</a>
+    <a href="admin.html" class="active">Admin</a>
+    <span class="spacer"></span>
+    <span class="user" id="navUser"></span>
+    <a href="#" id="logoutLink">Logout</a>
+  </nav>
+
+  <main>
+    <h1>Admin Dashboard</h1>
+    <div id="errorBox"></div>
+
+    <!-- ═══ SECTION 1: METRICS ═══ -->
+    <div class="admin-section">
+      <h2>Platform Metrics</h2>
+      <div class="metrics-grid" id="metricsGrid">
+        <div class="metric-card"><div class="value">—</div><div class="label">Loading</div></div>
+      </div>
+    </div>
+
+    <!-- ═══ SECTION 2: REPORT MODERATION ═══ -->
+    <div class="admin-section">
+      <h2>Report Moderation</h2>
+      <p class="muted" style="margin-bottom:12px">Verify accurate reports or remove spam/false ones.</p>
+      <div id="reportsList">Loading...</div>
+    </div>
+
+    <!-- ═══ SECTION 3: ADVISORY MANAGEMENT ═══ -->
+    <div class="admin-section">
+      <h2>Official Advisories</h2>
+
+      <div class="card">
+        <h3 id="tipFormTitle" style="font-size:15px;margin-bottom:10px">Publish New Advisory</h3>
+        <form id="tipForm">
+          <div class="form-group">
+            <label>Title</label>
+            <input type="text" name="title" required placeholder="e.g. Planned maintenance this weekend" />
+          </div>
+          <div class="form-group">
+            <label>Content</label>
+            <textarea name="content" rows="3" required placeholder="Full advisory text..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select name="category" required>
+              <option value="safety">Safety</option>
+              <option value="energy_saving">Energy Saving</option>
+              <option value="battery_care">Battery Care</option>
+              <option value="general">General</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button type="submit" id="tipSubmitBtn">Publish</button>
+            <button type="button" class="btn-outline" id="tipCancelBtn" style="display:none">Cancel Edit</button>
+          </div>
+        </form>
+      </div>
+
+      <h3 style="font-size:15px;margin:20px 0 10px">All Tips</h3>
+      <div id="tipsList">Loading...</div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

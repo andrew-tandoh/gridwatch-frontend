@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — GridWatch GH</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav>
+    <span class="brand">⚡ GridWatch GH</span>
+    <a href="index.html">Feed</a>
+    <a href="tips.html">Tips</a>
+    <a href="profile.html">Profile</a>
+    <span class="spacer"></span>
+    <a href="login.html">Login</a>
+    <a href="register.html" class="active">Register</a>
+  </nav>
+
+  <main>
+    <div class="card auth-card">
+      <h1>Create Account</h1>
+      <div id="errorBox"></div>
+      <form id="registerForm">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" name="full_name" required />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" name="email" required autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label>Password (min 6 chars)</label>
+          <input type="password" name="password" required minlength="6" autocomplete="new-password" />
+        </div>
+        <div class="form-group">
+          <label>City</label>
+          <input type="text" name="city" placeholder="e.g. Accra" />
+        </div>
+        <div class="form-group">
+          <label>Suburb / Neighborhood</label>
+          <input type="text" name="suburb" placeholder="e.g. East Legon" />
+        </div>
+        <div class="form-group">
+          <label>Backup setup</label>
+          <select name="backup_setup">
+            <option value="none">None</option>
+            <option value="inverter">Inverter</option>
+            <option value="solar">Solar</option>
+            <option value="power_bank">Power Bank</option>
+          </select>
+        </div>
+        <button type="submit" style="width:100%">Create Account</button>
+      </form>
+      <p class="muted" style="margin-top:14px;text-align:center">
+        Have an account? <a href="login.html">Login</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

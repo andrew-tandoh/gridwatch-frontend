@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GridWatch GH — Live Power Feed</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav>
+    <span class="brand">⚡ GridWatch GH</span>
+    <a href="index.html" class="active">Feed</a>
+    <a href="tips.html">Tips</a>
+    <a href="profile.html">Profile</a>
+    <a href="admin.html" id="adminLink" style="display:none">Admin</a>
+    <span class="spacer"></span>
+    <span class="user" id="navUser"></span>
+    <a href="login.html" id="loginLink">Login</a>
+    <a href="register.html" id="registerLink">Register</a>
+    <a href="#" id="logoutLink" style="display:none">Logout</a>
+  </nav>
+
+  <main>
+    <h1>Live Power Status Feed</h1>
+    <div class="card" id="summaryCard" style="display:none">
+        <h2 style="margin-bottom:8px">📍 Your Area — Last 24 Hours</h2>
+        <div id="summaryContent"></div>
+    </div>
+    
+    <div class="filters">
+      <input type="text" id="areaInput" placeholder="Filter by area (e.g. East Legon)" />
+      <select id="statusSelect">
+        <option value="">All statuses</option>
+        <option value="power_on">Power On</option>
+        <option value="outage">Outage</option>
+        <option value="low_voltage">Low Voltage</option>
+      </select>
+      <select id="sortSelect">
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="most_confirmed">Most confirmed</option>
+      </select>
+      <button id="applyBtn">Apply</button>
+    </div>
+
+    <div id="errorBox"></div>
+
+    <div id="postForm" class="card" style="display:none">
+      <h2>Report power status</h2>
+      <form id="reportForm">
+        <div class="form-group">
+          <label>Area / Neighborhood</label>
+          <input type="text" name="area" required placeholder="e.g. East Legon" />
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select name="status" required>
+            <option value="outage">Outage</option>
+            <option value="power_on">Power On</option>
+            <option value="low_voltage">Low Voltage</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Estimated duration (optional)</label>
+          <input type="text" name="estimated_duration" placeholder="e.g. 2 hours" />
+        </div>
+        <div class="form-group">
+          <label>Notes (optional)</label>
+          <textarea name="notes" rows="2" placeholder="Any additional details..."></textarea>
+        </div>
+        <button type="submit">Post Report</button>
+      </form>
+    </div>
+
+    <div id="feed">Loading...</div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/feed.js"></script>
+</body>
+</html>
